@@ -41,6 +41,13 @@ section h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--deep);margin:0 0 .3e
 .stat b{display:block;font-family:system-ui;font-size:2rem;color:var(--gold)}.stat span{font-size:.9rem;color:#c9d8cf}
 .timeline{border-left:3px solid var(--gold);margin:26px 0 0 8px;padding-left:24px}
 .timeline div{margin-bottom:20px}.timeline b{font-family:system-ui;color:var(--clay)}
+
+.gal{display:grid;gap:16px;grid-template-columns:2fr 1fr;grid-template-areas:"a b" "a c";margin-top:28px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#222;min-height:220px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-family:system-ui;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gal .a{grid-area:a}.gal .b{grid-area:b}.gal .c{grid-area:c}
+@media(max-width:820px){.gal{grid-template-columns:1fr;grid-template-areas:"a" "b" "c"}}
 /* reserva */
 .booking{display:grid;gap:24px;grid-template-columns:1.2fr 1fr;margin-top:26px}
 @media(max-width:820px){.booking{grid-template-columns:1fr}.nav a.h{display:none}}
@@ -63,7 +70,7 @@ footer a{color:var(--gold)}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><b>HANAN PACHA</b><div><a class="h" href="#esencia">Esencia</a><a class="h" href="#experiencias">Experiencias</a><a class="h" href="#viaje">Tu viaje</a><a class="h" href="#comunidad">Comunidad</a><a href="#reserva">Reservar</a></div></div></div>
+<div class="nav"><div class="wrap"><b>HANAN PACHA</b><div><a class="h" href="#esencia">Esencia</a><a class="h" href="#experiencias">Experiencias</a><a class="h" href="#territorio">Territorio</a><a class="h" href="#viaje">Tu viaje</a><a class="h" href="#comunidad">Comunidad</a><a href="#reserva">Reservar</a></div></div></div>
 
 <header class="hero">
 <svg class="stars" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><circle cx="90" cy="70" r="1.6"/><circle cx="240" cy="140" r="1.2"/><circle cx="380" cy="50" r="1.8"/><circle cx="520" cy="120" r="1.2"/><circle cx="660" cy="60" r="1.6"/><circle cx="800" cy="150" r="1.2"/><circle cx="930" cy="80" r="1.8"/><circle cx="1070" cy="130" r="1.3"/><circle cx="1150" cy="40" r="1.5"/><circle cx="170" cy="230" r="1.1"/><circle cx="460" cy="210" r="1.3"/><circle cx="720" cy="240" r="1.1"/><circle cx="1000" cy="250" r="1.2"/></g><circle cx="1000" cy="110" r="34" fill="#f4e7bd" opacity=".9"/></svg>
@@ -94,6 +101,15 @@ footer a{color:var(--gold)}
 <div class="card"><h3>Noche de estrellas</h3><p>Interpretación del cielo andino, fogata, música e historias compartidas.</p></div>
 <div class="card"><h3>Urubamba, Maras y Moray</h3><p>Salineras, andenes agrícolas incas y mercados con excursiones complementarias.</p></div>
 <div class="card"><span class="pill">Por validar</span><h3>Trucha, río y bienestar</h3><p>Pesca guiada, observación de naturaleza y yoga; aún no confirmadas como servicios del lodge.</p></div>
+</div></div></section>
+
+<section id="territorio"><div class="wrap">
+<h2>El territorio</h2>
+<p class="lead">Misminay está en el corazón del Valle Sagrado, a pocos minutos de las Salineras de Maras y del anfiteatro agrícola de Moray.</p>
+<div class="gal">
+<figure class="a"><img src="img/valle-sagrado.jpg" alt="Vista del Valle Sagrado con campos de cultivo entre montañas" loading="lazy"><figcaption>Valle Sagrado de los Incas, Cusco</figcaption></figure>
+<figure class="b"><img src="img/salineras-de-maras.jpg" alt="Pozas de las Salineras de Maras" loading="lazy"><figcaption>Salineras de Maras</figcaption></figure>
+<figure class="c"><img src="img/moray.jpg" alt="Terrazas circulares de Moray" loading="lazy"><figcaption>Moray, andenes agrícolas incas</figcaption></figure>
 </div></div></section>
 
 <section id="viaje"><div class="wrap">
@@ -144,7 +160,7 @@ footer a{color:var(--gold)}
 
 <footer><div class="wrap">
 <p><b>Hanan Pacha Lodge</b> · Proyecto académico de tesis de maestría (Grupo 7, PROLAB). No constituye una oferta comercial ni un servicio en operación; la propuesta está en validación con turistas y con las familias de Mullakas Misminay.</p>
-<p>Pendientes: tarifas definitivas, alianzas, consentimiento comunitario, seguridad de cabalgatas y permisos para pesca y actividades acuáticas. Fuentes: PROMPERÚ, Perú Travel y turismocomunitario.pe.</p>
+<p>Pendientes: tarifas definitivas, alianzas, consentimiento comunitario, seguridad de cabalgatas y permisos para pesca y actividades acuáticas. Fuentes: PROMPERÚ, Perú Travel y turismocomunitario.pe. Fotografías del territorio aportadas por el equipo.</p>
 </div></footer>
 
 <script>

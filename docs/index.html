@@ -73,6 +73,7 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cdbf9f;border-ra
 .fb{max-width:560px}.nps{display:flex;gap:4px;flex-wrap:wrap}.nps button{border:1px solid #cdbf9f;background:#fff;border-radius:8px;width:38px;height:38px;cursor:pointer}.nps button.on{background:var(--moss);color:#fff}
 footer{background:#0d1a14;color:#aebdb3;padding:34px 0;font-family:system-ui;font-size:.85rem}footer a{color:var(--gold)}
 @media(max-width:820px){.booking{grid-template-columns:1fr}.gal{grid-template-columns:1fr;grid-template-areas:"a" "b" "c"}.gal2{grid-template-columns:1fr}.nav .h{display:none}}
+.gal4{display:grid;gap:16px;grid-template-columns:repeat(2,1fr);margin-top:28px}.gal4 figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#222;cursor:zoom-in}.gal4 img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s}.gal4 figure:hover img{transform:scale(1.03)}.note{font-size:.85rem;opacity:.75;margin-top:14px}#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}#lb img{max-width:94vw;max-height:92vh;border-radius:10px}@media(max-width:820px){.gal4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -107,6 +108,10 @@ footer{background:#0d1a14;color:#aebdb3;padding:34px 0;font-family:system-ui;fon
 <div class="tabs" id="tabs"></div><div class="pano" id="pano"><div class="strip" id="strip"></div><div class="hint" data-i="v_hint"></div></div>
 <p style="font-size:.85rem;color:#9fb8a8;font-family:system-ui" data-i="v_note"></p></div></section>
 
+<section id="lodge"><div class="wrap"><h2 data-i="l_h"></h2><p class="lead" data-i="l_l"></p>
+<div class="gal4"><figure><img src="img/lodge-noche.jpg" alt="" loading="lazy"><figcaption data-i="l1"></figcaption></figure><figure><img src="img/lodge-modulos.jpg" alt="" loading="lazy"><figcaption data-i="l2"></figcaption></figure><figure><img src="img/lodge-cabanas.jpg" alt="" loading="lazy"><figcaption data-i="l3"></figcaption></figure><figure><img src="img/lodge-astroturismo.jpg" alt="" loading="lazy"><figcaption data-i="l4"></figcaption></figure></div>
+<p class="note" data-i="l_n"></p></div></section>
+<div id="lb"><img alt=""></div>
 <section id="viaje"><div class="wrap"><h2 data-i="j_h"></h2><p class="lead" data-i="j_l"></p>
 <div class="timeline"><div><b data-i="j1b"></b><br><span data-i="j1p"></span></div><div><b data-i="j2b"></b><br><span data-i="j2p"></span></div><div><b data-i="j3b"></b><br><span data-i="j3p"></span></div></div></div></section>
 
@@ -166,6 +171,7 @@ x5h:"Noche de estrellas",x5p:"Interpretación del cielo andino y constelaciones 
 x6h:"Fogata y relatos",x6p:"Historias, música y relatos compartidos con las familias anfitrionas.",
 x7h:"Urubamba, Maras y Moray",x7p:"Excursiones complementarias: andenes de Moray, Salineras de Maras y mercados de Urubamba.",
 x8h:"Trucha, río y bienestar",x8p:"Pesca guiada, observación de naturaleza y yoga; aún no confirmadas como servicios del lodge.",
+l_h:"El lodge",l_l:"Así imaginamos las 30 habitaciones bioclimáticas: módulos de bajo impacto, materiales locales, energía solar y un domo para mirar el cielo andino.",l1:"Habitaciones y domo de astroturismo",l2:"Módulos de alojamiento sostenible",l3:"Cabañas integradas al paisaje",l4:"Astroturismo desde el lodge",l_n:"Imágenes conceptuales (renders) del proyecto, elaboradas por el equipo de la tesis. Son referenciales y no corresponden al diseño constructivo final.",
 t_h:"El territorio",t_l:"Misminay está en el corazón del Valle Sagrado, a pocos minutos de las Salineras de Maras y del anfiteatro agrícola de Moray.",
 t1:"Valle Sagrado de los Incas, Cusco",t2:"Salineras de Maras",t3:"Moray, andenes agrícolas incas",t4:"Mirador sobre Moray",t5:"Arquitectura de adobe y teja de la zona",t6:"Tejidos y vestimenta andina",
 v_h:"Recorrido virtual del territorio",v_l:"Arrastra la imagen para mirar a tu alrededor. Son paisajes reales del entorno de Misminay.",v_hint:"← arrastra →",v_note:"El lodge aún no está construido: el recorrido muestra el territorio, no las habitaciones. Los renders de la arquitectura bioclimática están en la tesis.",
@@ -216,6 +222,7 @@ x5h:"Night of stars",x5p:"Interpretation of the Andean sky and constellations, g
 x6h:"Bonfire and stories",x6p:"Stories, music and tales shared with the host families.",
 x7h:"Urubamba, Maras and Moray",x7p:"Complementary trips: Moray terraces, Maras salt pans and Urubamba markets.",
 x8h:"Trout, river and wellness",x8p:"Guided fishing, nature observation and yoga; not yet confirmed as lodge services.",
+l_h:"The lodge",l_l:"How we picture the 30 bioclimatic rooms: low-impact modules, local materials, solar power and a dome to watch the Andean sky.",l1:"Rooms and astro-tourism dome",l2:"Sustainable lodging modules",l3:"Cabins blended into the landscape",l4:"Stargazing from the lodge",l_n:"Conceptual images (renders) of the project, produced by the thesis team. They are illustrative and not the final construction design.",
 t_h:"The territory",t_l:"Misminay sits in the heart of the Sacred Valley, a few minutes from the Maras salt pans and the Moray agricultural amphitheater.",
 t1:"Sacred Valley of the Incas, Cusco",t2:"Maras salt pans",t3:"Moray, Inca agricultural terraces",t4:"Viewpoint over Moray",t5:"Local adobe and tile architecture",t6:"Andean textiles and dress",
 v_h:"Virtual tour of the territory",v_l:"Drag the image to look around. These are real landscapes around Misminay.",v_hint:"← drag →",v_note:"The lodge is not built yet: the tour shows the territory, not the rooms. Renders of the bioclimatic architecture are in the thesis.",
@@ -327,5 +334,6 @@ $("fbsend").addEventListener("click",function(){var e=$("fbok");e.style.display=
 track("opinion_nps",{nps:nps,comentario:$("why").value.slice(0,500)});e.textContent=T("o_ok")});
 
 applyLang();loadScene();track("vista_pagina",{lang:lang});
+document.querySelectorAll('.gal4 figure').forEach(f=>f.addEventListener('click',()=>{const l=document.getElementById('lb');l.querySelector('img').src=f.querySelector('img').src;l.style.display='flex'}));document.getElementById('lb').addEventListener('click',e=>e.currentTarget.style.display='none');
 </script>
 </body></html>

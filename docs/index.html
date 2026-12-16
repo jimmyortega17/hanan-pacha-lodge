@@ -117,9 +117,6 @@ footer{background:#0d1a14;color:#aebdb3;padding:34px 0;font-family:system-ui;fon
 <div class="stats" style="--x:0"><div class="stat" style="background:#fff;border-color:var(--line)"><b>30</b><span style="color:#4a5a51" data-i="s1"></span></div><div class="stat" style="background:#fff;border-color:var(--line)"><b>5%</b><span style="color:#4a5a51" data-i="s2"></span></div><div class="stat" style="background:#fff;border-color:var(--line)"><b>25%</b><span style="color:#4a5a51" data-i="s3"></span></div><div class="stat" style="background:#fff;border-color:var(--line)"><b>10</b><span style="color:#4a5a51" data-i="s4"></span></div></div>
 <div class="grid"><div class="card"><h3 data-i="c1h"></h3><p data-i="c1p"></p></div><div class="card"><h3 data-i="c2h"></h3><p data-i="c2p"></p></div><div class="card"><h3 data-i="c3h"></h3><p data-i="c3p"></p></div></div></div></section>
 
-<section id="tablero" class="dark"><div class="wrap"><h2 data-i="d_h"></h2><p class="lead" data-i="d_l"></p>
-<table class="tbl" id="tbl"></table><p style="font-size:.84rem;color:#9fb8a8;font-family:system-ui" data-i="d_note"></p></div></section>
-
 <section id="reserva"><div class="wrap"><h2 data-i="r_h"></h2><p class="lead" data-i="r_l"></p>
 <div class="notice" style="margin-top:16px" data-i="r_notice"></div>
 <div class="booking"><div>
@@ -262,10 +259,6 @@ var lang="es";if((navigator.language||"").toLowerCase().indexOf("en")===0)lang="
 var money=function(n){return"S/ "+Math.round(n).toLocaleString(lang==="es"?"es-PE":"en-US")};
 function T(k){return I[lang][k]}
 
-/* ---------- datos del modelo (tesis, año 1) ---------- */
-var D=[["d_r1",140926.5],["d_r2",229183.5],["d_r3",370110],["d_r4",220588.24],["d_r5",129823.2],["d_r6",720521.44]];
-function renderTbl(){var h='<tr><th>'+T("d_c")+'</th><th>'+T("d_a")+'</th><th>'+T("d_q")+'</th></tr>';
-D.forEach(function(r,i){h+='<tr'+(i==2||i==5?' class="t"':'')+'><td>'+T(r[0])+'</td><td>'+money(r[1])+'</td><td>'+money(r[1]/4)+'</td></tr>'});$("tbl").innerHTML=h}
 function renderFlow(){var h="";for(var i=1;i<=8;i++)h+='<div class="step"><b>'+T("f"+i)+'</b><p>'+T("f"+i+"p")+'</p><em>'+T("f"+i+"r")+'</em></div>';$("flow").innerHTML=h}
 function renderChan(){var c=[["k1","on"],["k2","soon"],["k3","soon"],["k4","soon"]],h="";c.forEach(function(x){h+='<div class="card"><h3>'+T(x[0])+'</h3><span class="st '+x[1]+'">'+T(x[0]+"s")+'</span><p>'+T(x[0]+"p")+'</p></div>'});$("chan").innerHTML=h}
 
@@ -273,7 +266,7 @@ function renderChan(){var c=[["k1","on"],["k2","soon"],["k3","soon"],["k4","soon
 function applyLang(){document.documentElement.lang=lang;
 document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=T(e.getAttribute("data-i"))});
 $("lang").textContent=lang==="es"?"EN":"ES";
-renderTbl();renderFlow();renderChan();renderTabs();renderMethods();renderCal();calc();
+renderFlow();renderChan();renderTabs();renderMethods();renderCal();calc();
 document.querySelectorAll("img").forEach(function(i){i.alt=""})}
 $("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";applyLang();track("cambio_idioma",{lang:lang})});
 

@@ -138,8 +138,6 @@ footer{background:#0d1a14;color:#aebdb3;padding:34px 0;font-family:system-ui;fon
 <div id="ok"></div></div>
 <aside class="sum"><h3 data-i="m_h"></h3><table><tr><td data-i="m1"></td><td id="s1">—</td></tr><tr><td data-i="m2"></td><td id="s2">—</td></tr><tr><td data-i="m3"></td><td id="s3">—</td></tr><tr class="tot"><td data-i="m4"></td><td id="s4">—</td></tr></table><p style="font-size:.8rem;color:#b8c9be;margin:12px 0 0" data-i="m_note"></p></aside></div></div></section>
 
-<section id="canales" class="dark"><div class="wrap"><h2 data-i="k_h"></h2><p class="lead" data-i="k_l"></p><div class="chan" id="chan"></div></div></section>
-
 <section id="opinion"><div class="wrap"><h2 data-i="o_h"></h2><p class="lead" data-i="o_l"></p>
 <div class="card fb"><label data-i="o_q"></label><div class="nps" id="nps"></div><label style="margin-top:14px" data-i="o_why"></label><textarea id="why" rows="3"></textarea><p><button class="btn sm" id="fbsend" type="button" data-i="o_send"></button></p><div id="fbok" style="display:none;font-family:system-ui;font-size:.9rem"></div></div></div></section>
 
@@ -260,13 +258,12 @@ var money=function(n){return"S/ "+Math.round(n).toLocaleString(lang==="es"?"es-P
 function T(k){return I[lang][k]}
 
 function renderFlow(){var h="";for(var i=1;i<=8;i++)h+='<div class="step"><b>'+T("f"+i)+'</b><p>'+T("f"+i+"p")+'</p><em>'+T("f"+i+"r")+'</em></div>';$("flow").innerHTML=h}
-function renderChan(){var c=[["k1","on"],["k2","soon"],["k3","soon"],["k4","soon"]],h="";c.forEach(function(x){h+='<div class="card"><h3>'+T(x[0])+'</h3><span class="st '+x[1]+'">'+T(x[0]+"s")+'</span><p>'+T(x[0]+"p")+'</p></div>'});$("chan").innerHTML=h}
 
 /* ---------- idioma ---------- */
 function applyLang(){document.documentElement.lang=lang;
 document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=T(e.getAttribute("data-i"))});
 $("lang").textContent=lang==="es"?"EN":"ES";
-renderFlow();renderChan();renderTabs();renderMethods();renderCal();calc();
+renderFlow();renderTabs();renderMethods();renderCal();calc();
 document.querySelectorAll("img").forEach(function(i){i.alt=""})}
 $("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";applyLang();track("cambio_idioma",{lang:lang})});
 

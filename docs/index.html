@@ -9,195 +9,333 @@
 :root{--ink:#1d2b24;--moss:#2f5d46;--deep:#14281f;--gold:#d9a441;--clay:#b5532f;--sand:#f6f0e4;--card:#fffdf8;--line:#e3d9c4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--sand);line-height:1.6}
-h1,h2,h3,.nav,button,.tag,label,.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--moss)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.nav{position:sticky;top:0;z-index:20;background:rgba(20,40,31,.94);backdrop-filter:blur(6px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.nav b{color:#fff;letter-spacing:.14em;font-size:.85rem}
-.nav a{color:#e9e1cc;text-decoration:none;margin-left:18px;font-size:.88rem}
-.nav a:hover{color:var(--gold)}
+h1,h2,h3,.nav,button,.tag,label,.sans,table{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--moss)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:30;background:rgba(20,40,31,.95);backdrop-filter:blur(6px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:10px}
+.nav b{color:#fff;letter-spacing:.14em;font-size:.85rem;white-space:nowrap}
+.nav .links{display:flex;align-items:center;overflow-x:auto}
+.nav a{color:#e9e1cc;text-decoration:none;margin-left:16px;font-size:.84rem;white-space:nowrap}.nav a:hover{color:var(--gold)}
+.lang{margin-left:16px;background:transparent;border:1px solid #6f8a79;color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;cursor:pointer}
 .hero{position:relative;color:#fff;background:linear-gradient(180deg,#0b1a2e 0%,#1d3b3a 55%,#2f5d46 100%);overflow:hidden;padding:110px 0 150px}
-.hero svg.stars{position:absolute;inset:0;width:100%;height:100%}
-.hero svg.mt{position:absolute;bottom:-1px;left:0;width:100%;height:150px}
+.hero svg.stars{position:absolute;inset:0;width:100%;height:100%}.hero svg.mt{position:absolute;bottom:-1px;left:0;width:100%;height:150px}
 .hero .tag{color:var(--gold);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:.3em 0}
-.hero p{max-width:600px;font-size:1.15rem;color:#e6eee8}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:.3em 0}.hero p{max-width:600px;font-size:1.15rem;color:#e6eee8}
 .btn{display:inline-block;background:var(--gold);color:#241a05;border:0;padding:13px 26px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none}
-.btn:hover{filter:brightness(1.07)}.btn.alt{background:transparent;color:#fff;border:1.5px solid #fff;margin-left:10px}
-section{padding:70px 0}
-section h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--deep);margin:0 0 .3em}
-.lead{max-width:720px;color:#4a5a51;font-size:1.08rem}
+.btn:hover{filter:brightness(1.07)}.btn.alt{background:transparent;color:#fff;border:1.5px solid #fff;margin-left:10px}.btn.sm{padding:9px 18px;font-size:.9rem}.btn.ghost{background:#fff;border:1.5px solid #cdbf9f;color:var(--deep)}
+section{padding:70px 0}section h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--deep);margin:0 0 .3em}.lead{max-width:720px;color:#4a5a51;font-size:1.08rem}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h3{margin:.1em 0 .3em;font-size:1.05rem;color:var(--moss)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:.1em 0 .3em;font-size:1.05rem;color:var(--moss)}.card p{margin:.2em 0;font-size:.97rem}
 .card .n{font-family:system-ui;font-size:.75rem;letter-spacing:.15em;color:var(--clay);font-weight:700}
-.card p{margin:.2em 0;font-size:.97rem}
-.dark{background:var(--deep);color:#eef3ee}.dark h2{color:#fff}.dark .lead{color:#c9d8cf}
-.dark .card{background:#1c3629;border-color:#2c4c3a}.dark .card h3{color:var(--gold)}
+.card img.ph{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
+.dark{background:var(--deep);color:#eef3ee}.dark h2{color:#fff}.dark .lead{color:#c9d8cf}.dark .card{background:#1c3629;border-color:#2c4c3a}.dark .card h3{color:var(--gold)}
 .pill{display:inline-block;background:#efe3c4;color:#6a4f12;font-family:system-ui;font-size:.72rem;padding:3px 10px;border-radius:999px;margin-bottom:6px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:26px}
-.stat{text-align:center;padding:20px;border-radius:14px;background:#1c3629;border:1px solid #2c4c3a}
-.stat b{display:block;font-family:system-ui;font-size:2rem;color:var(--gold)}.stat span{font-size:.9rem;color:#c9d8cf}
-.timeline{border-left:3px solid var(--gold);margin:26px 0 0 8px;padding-left:24px}
-.timeline div{margin-bottom:20px}.timeline b{font-family:system-ui;color:var(--clay)}
-
+.stat{text-align:center;padding:20px;border-radius:14px;background:#1c3629;border:1px solid #2c4c3a}.stat b{display:block;font-family:system-ui;font-size:2rem;color:var(--gold)}.stat span{font-size:.9rem;color:#c9d8cf}
+.timeline{border-left:3px solid var(--gold);margin:26px 0 0 8px;padding-left:24px}.timeline div{margin-bottom:20px}.timeline b{font-family:system-ui;color:var(--clay)}
 .gal{display:grid;gap:16px;grid-template-columns:2fr 1fr;grid-template-areas:"a b" "a c";margin-top:28px}
-.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#222;min-height:220px}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-family:system-ui;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gal figure,.gal2 figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#222;min-height:220px}.gal img,.gal2 img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-family:system-ui;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .gal .a{grid-area:a}.gal .b{grid-area:b}.gal .c{grid-area:c}
-@media(max-width:820px){.gal{grid-template-columns:1fr;grid-template-areas:"a" "b" "c"}}
-
-.card img.ph{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
-.banner{margin:28px 0 0;border-radius:16px;overflow:hidden;position:relative}
-.banner img{width:100%;height:380px;object-fit:cover;object-position:center 65%;display:block}
-.banner figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-family:system-ui;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.gal2{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-top:16px}
-.gal2 figure{margin:0;position:relative;border-radius:16px;overflow:hidden;min-height:200px;background:#222}
-.gal2 img{width:100%;height:100%;min-height:200px;object-fit:cover;display:block}
-.gal2 figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-family:system-ui;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-@media(max-width:820px){.gal2{grid-template-columns:1fr}}
+.gal2{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);margin-top:16px}.gal2 img{min-height:200px}
+.banner{margin:28px 0 0;border-radius:16px;overflow:hidden;position:relative}.banner img{width:100%;height:380px;object-fit:cover;object-position:center 60%;display:block}
+/* tour */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}.tabs button{border:1.5px solid #cdbf9f;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:.88rem}.tabs button.on{background:var(--moss);color:#fff;border-color:var(--moss)}
+.pano{position:relative;height:420px;border-radius:16px;overflow:hidden;background:#222;cursor:grab;user-select:none;touch-action:pan-y}
+.pano.drag{cursor:grabbing}.pano .strip{position:absolute;top:0;left:0;height:100%;background-repeat:no-repeat;background-size:auto 100%;will-change:transform}
+.pano .hint{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);color:#fff;font-family:system-ui;font-size:.8rem;padding:5px 12px;border-radius:999px}
+/* flujo */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px;counter-reset:s}
+.step{background:#1c3629;border:1px solid #2c4c3a;border-radius:14px;padding:16px;position:relative}.step:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:14px;background:var(--gold);color:#241a05;width:26px;height:26px;border-radius:50%;text-align:center;font:700 .85rem/26px system-ui}
+.step b{display:block;color:var(--gold);font-family:system-ui;font-size:.95rem;margin-bottom:4px}.step p{margin:0;font-size:.88rem}.step em{display:block;margin-top:8px;font-family:system-ui;font-size:.75rem;color:#9fb8a8;font-style:normal}
 /* reserva */
 .booking{display:grid;gap:24px;grid-template-columns:1.2fr 1fr;margin-top:26px}
-@media(max-width:820px){.booking{grid-template-columns:1fr}.nav a.h{display:none}}
-form.card{display:grid;gap:14px}
-label{font-size:.85rem;font-weight:600;color:var(--deep);display:block;margin-bottom:4px}
-input,select{width:100%;padding:11px;border:1px solid #cdbf9f;border-radius:10px;font-size:1rem;background:#fff;font-family:system-ui}
-.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-.plans{display:grid;gap:10px}
-.plan{border:1.5px solid #cdbf9f;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;display:block}
-.plan input{width:auto;margin-right:8px}.plan.on{border-color:var(--moss);background:#eaf3ed}
-.plan small{display:block;color:#5d6d63;font-family:system-ui;font-weight:400}
-.sum{background:var(--deep);color:#fff;border-radius:16px;padding:22px;font-family:system-ui}
-.sum h3{margin:0 0 10px;color:var(--gold)}
-.sum table{width:100%;border-collapse:collapse;font-size:.92rem}.sum td{padding:6px 0;border-bottom:1px solid #2c4c3a}.sum td:last-child{text-align:right}
-.sum .tot td{font-weight:700;font-size:1.1rem;border:0;padding-top:12px;color:var(--gold)}
+form.card,.box{display:grid;gap:14px}label{font-size:.85rem;font-weight:600;color:var(--deep);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cdbf9f;border-radius:10px;font-size:1rem;background:#fff;font-family:system-ui}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}.plans{display:grid;gap:10px}
+.plan{border:1.5px solid #cdbf9f;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;display:block}.plan input{width:auto;margin-right:8px}.plan.on{border-color:var(--moss);background:#eaf3ed}.plan small{display:block;color:#5d6d63;font-family:system-ui;font-weight:400}
+.sum{background:var(--deep);color:#fff;border-radius:16px;padding:22px;font-family:system-ui;align-self:start}.sum h3{margin:0 0 10px;color:var(--gold)}
+.sum table{width:100%;border-collapse:collapse;font-size:.92rem}.sum td{padding:6px 0;border-bottom:1px solid #2c4c3a}.sum td:last-child{text-align:right}.sum .tot td{font-weight:700;font-size:1.1rem;border:0;padding-top:12px;color:var(--gold)}
 .notice{background:#fff4d6;border:1px solid #ecd58f;border-radius:12px;padding:12px 14px;font-family:system-ui;font-size:.86rem;color:#5a4608}
+.cal{background:#fff;border:1px solid #cdbf9f;border-radius:12px;padding:12px;font-family:system-ui}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal .hd button{border:0;background:#eee;border-radius:8px;padding:4px 12px;cursor:pointer}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.82rem}.cal .dn{color:#777;font-size:.72rem}
+.cal .d{padding:7px 0;border-radius:8px;cursor:pointer;background:#e8f3ec}.cal .d.few{background:#fff0c9}.cal .d.full{background:#f3d6d0;color:#999;cursor:not-allowed;text-decoration:line-through}.cal .d.past{background:#f1f1f1;color:#bbb;cursor:not-allowed}.cal .d.sel{background:var(--moss);color:#fff}.cal .d.rng{background:#bcd8c6}.cal .d.e{visibility:hidden}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;margin-top:8px;font-family:system-ui}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.pay{display:none;margin-top:18px}.pay.on{display:block}
+.methods{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.method{border:1.5px solid #cdbf9f;border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:center;font-family:system-ui;font-size:.9rem}.method.on{border-color:var(--moss);background:#eaf3ed}
+.simbox{background:#f4f0e6;border:1px dashed #b9a97f;border-radius:12px;padding:16px;font-family:system-ui;font-size:.9rem;margin-top:12px}
+.qr{width:120px;height:120px;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/20px 20px;border:6px solid #fff;outline:1px solid #ccc;margin:8px 0}
 #ok{display:none;margin-top:14px;background:#eaf3ed;border:1px solid #9cc4ab;border-radius:12px;padding:14px;font-family:system-ui;font-size:.92rem}
-footer{background:#0d1a14;color:#aebdb3;padding:34px 0;font-family:system-ui;font-size:.85rem}
-footer a{color:var(--gold)}
+/* tablero */
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:.92rem;background:#1c3629;border-radius:12px;overflow:hidden}.tbl th,.tbl td{padding:10px 14px;text-align:right;border-bottom:1px solid #2c4c3a}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:var(--gold);font-weight:600}.tbl tr.t td{font-weight:700;color:var(--gold)}
+.chan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px}.chan .card{display:flex;flex-direction:column;gap:6px}.st{font-family:system-ui;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 10px;align-self:flex-start}.st.on{background:#d6efdf;color:#1e5a37}.st.soon{background:#efe3c4;color:#6a4f12}
+.fb{max-width:560px}.nps{display:flex;gap:4px;flex-wrap:wrap}.nps button{border:1px solid #cdbf9f;background:#fff;border-radius:8px;width:38px;height:38px;cursor:pointer}.nps button.on{background:var(--moss);color:#fff}
+footer{background:#0d1a14;color:#aebdb3;padding:34px 0;font-family:system-ui;font-size:.85rem}footer a{color:var(--gold)}
+@media(max-width:820px){.booking{grid-template-columns:1fr}.gal{grid-template-columns:1fr;grid-template-areas:"a" "b" "c"}.gal2{grid-template-columns:1fr}.nav .h{display:none}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="wrap"><b>HANAN PACHA</b><div><a class="h" href="#esencia">Esencia</a><a class="h" href="#experiencias">Experiencias</a><a class="h" href="#territorio">Territorio</a><a class="h" href="#viaje">Tu viaje</a><a class="h" href="#comunidad">Comunidad</a><a href="#reserva">Reservar</a></div></div></div>
+<div class="nav"><div class="wrap"><b>HANAN PACHA</b><div class="links">
+<a class="h" href="#esencia" data-i="n_esencia"></a><a class="h" href="#experiencias" data-i="n_exp"></a><a class="h" href="#territorio" data-i="n_terr"></a><a class="h" href="#tour" data-i="n_tour"></a><a class="h" href="#viaje" data-i="n_viaje"></a><a class="h" href="#comunidad" data-i="n_com"></a><a href="#reserva" data-i="n_res"></a>
+<button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button></div></div></div>
 
 <header class="hero">
 <svg class="stars" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff"><circle cx="90" cy="70" r="1.6"/><circle cx="240" cy="140" r="1.2"/><circle cx="380" cy="50" r="1.8"/><circle cx="520" cy="120" r="1.2"/><circle cx="660" cy="60" r="1.6"/><circle cx="800" cy="150" r="1.2"/><circle cx="930" cy="80" r="1.8"/><circle cx="1070" cy="130" r="1.3"/><circle cx="1150" cy="40" r="1.5"/><circle cx="170" cy="230" r="1.1"/><circle cx="460" cy="210" r="1.3"/><circle cx="720" cy="240" r="1.1"/><circle cx="1000" cy="250" r="1.2"/></g><circle cx="1000" cy="110" r="34" fill="#f4e7bd" opacity=".9"/></svg>
 <svg class="mt" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V95L160 40 300 100 470 20 640 105 800 45 960 110 1100 60 1200 100V150Z" fill="#f6f0e4"/><path d="M0 150V120L200 80 380 125 560 70 760 128 940 85 1200 125V150Z" fill="#e8dec6" opacity=".6"/></svg>
-<div class="wrap" style="position:relative">
-<div class="tag">Valle Sagrado · Mullakas Misminay, Maras</div>
-<h1>No visites el Valle Sagrado.<br>Vívelo.</h1>
-<p>Eco-hospedaje comunitario con 30 habitaciones bioclimáticas, gastronomía andina, astroturismo y cultura viva, gestionado junto a las familias anfitrionas.</p>
-<p><a class="btn" href="#reserva">Probar la reserva</a><a class="btn alt" href="#experiencias">Ver experiencias</a></p>
-</div></header>
+<div class="wrap" style="position:relative"><div class="tag" data-i="h_tag"></div><h1 data-i="h_h1"></h1><p data-i="h_p"></p>
+<p><a class="btn" href="#reserva" data-i="h_b1"></a><a class="btn alt" href="#experiencias" data-i="h_b2"></a></p></div></header>
 
-<section id="esencia"><div class="wrap">
-<h2>Más que una habitación: una experiencia</h2>
-<p class="lead">Hanan Pacha («el mundo de arriba», en quechua) propone dormir bajo el cielo andino y aprender de quienes mantienen viva la cultura del Valle.</p>
-<div class="grid">
-<div class="card"><div class="n">01</div><h3>Descansar</h3><p>Confort, paisaje andino y arquitectura bioclimática integrada al entorno, con materiales locales.</p></div>
-<div class="card"><div class="n">02</div><h3>Descubrir</h3><p>Saberes, sabores y tradiciones de las familias anfitrionas de Misminay.</p></div>
-<div class="card"><div class="n">03</div><h3>Conectar</h3><p>Una estadía que deja valor en la comunidad: regalía comunal y pago directo a las familias.</p></div>
-</div></div></section>
+<section id="esencia"><div class="wrap"><h2 data-i="e_h"></h2><p class="lead" data-i="e_l"></p>
+<div class="grid"><div class="card"><div class="n">01</div><h3 data-i="e1h"></h3><p data-i="e1p"></p></div><div class="card"><div class="n">02</div><h3 data-i="e2h"></h3><p data-i="e2p"></p></div><div class="card"><div class="n">03</div><h3 data-i="e3h"></h3><p data-i="e3p"></p></div></div></div></section>
 
-<section id="experiencias" class="dark"><div class="wrap">
-<h2>Experiencias</h2>
-<p class="lead">Se pueden agregar a la estadía y se coordinan con las familias anfitrionas.</p>
-<div class="grid">
-<div class="card"><img class="ph" src="img/pachamanca-grupo.jpg" alt="Anfitriones y visitantes con papas para la pachamanca" loading="lazy"><h3>Cocina tu propia pachamanca</h3><p>Prepara papas, habas y hierbas, aprende la técnica tradicional y comparte la comida en comunidad.</p></div>
-<div class="card"><img class="ph" src="img/cabalgata.jpg" alt="Visitantes a caballo por un camino rural con montañas nevadas" loading="lazy"><h3>Recorre los Andes a caballo</h3><p>Cabalgatas acompañadas, sujetas a rutas, clima y operadores habilitados.</p></div>
-<div class="card"><img class="ph" src="img/chacra-maiz.jpg" alt="Chacra de maíz con montañas al fondo" loading="lazy"><h3>Chacra andina</h3><p>Siembra, cosecha y prácticas agrícolas tradicionales junto a las familias.</p></div>
-<div class="card"><img class="ph" src="img/taller-grupo.jpg" alt="Taller de telar con anfitrionas y visitantes" loading="lazy"><h3>Telares y tintes naturales</h3><p>Talleres textiles con técnicas y saberes locales; recetas andinas y palabras en quechua.</p></div>
-<div class="card"><img class="ph" src="img/noche-estrellas.jpg" alt="Observación de la Vía Láctea con comuneros" loading="lazy"><h3>Noche de estrellas</h3><p>Interpretación del cielo andino y constelaciones guiada por anfitriones.</p></div>
-<div class="card"><img class="ph" src="img/fogata-noche.jpg" alt="Familias reunidas alrededor de una fogata de noche" loading="lazy"><h3>Fogata y relatos</h3><p>Historias, música y relatos compartidos con las familias anfitrionas.</p></div>
-<div class="card"><img class="ph" src="img/moray-aereo.jpg" alt="Vista aérea de las terrazas de Moray" loading="lazy"><h3>Urubamba, Maras y Moray</h3><p>Excursiones complementarias: andenes de Moray, Salineras de Maras y mercados de Urubamba.</p></div>
-<div class="card"><span class="pill">Por validar</span><h3>Trucha, río y bienestar</h3><p>Pesca guiada, observación de naturaleza y yoga; aún no confirmadas como servicios del lodge.</p></div>
-</div></div></section>
+<section id="experiencias" class="dark"><div class="wrap"><h2 data-i="x_h"></h2><p class="lead" data-i="x_l"></p><div class="grid">
+<div class="card"><img class="ph" src="img/pachamanca-grupo.jpg" alt="" loading="lazy"><h3 data-i="x1h"></h3><p data-i="x1p"></p></div>
+<div class="card"><img class="ph" src="img/cabalgata.jpg" alt="" loading="lazy"><h3 data-i="x2h"></h3><p data-i="x2p"></p></div>
+<div class="card"><img class="ph" src="img/chacra-maiz.jpg" alt="" loading="lazy"><h3 data-i="x3h"></h3><p data-i="x3p"></p></div>
+<div class="card"><img class="ph" src="img/taller-grupo.jpg" alt="" loading="lazy"><h3 data-i="x4h"></h3><p data-i="x4p"></p></div>
+<div class="card"><img class="ph" src="img/noche-estrellas.jpg" alt="" loading="lazy"><h3 data-i="x5h"></h3><p data-i="x5p"></p></div>
+<div class="card"><img class="ph" src="img/fogata-noche.jpg" alt="" loading="lazy"><h3 data-i="x6h"></h3><p data-i="x6p"></p></div>
+<div class="card"><img class="ph" src="img/moray-aereo.jpg" alt="" loading="lazy"><h3 data-i="x7h"></h3><p data-i="x7p"></p></div>
+<div class="card"><span class="pill" data-i="pv"></span><h3 data-i="x8h"></h3><p data-i="x8p"></p></div></div></div></section>
 
-<section id="territorio"><div class="wrap">
-<h2>El territorio</h2>
-<p class="lead">Misminay está en el corazón del Valle Sagrado, a pocos minutos de las Salineras de Maras y del anfiteatro agrícola de Moray.</p>
-<div class="gal">
-<figure class="a"><img src="img/valle-sagrado.jpg" alt="Vista del Valle Sagrado con campos de cultivo entre montañas" loading="lazy"><figcaption>Valle Sagrado de los Incas, Cusco</figcaption></figure>
-<figure class="b"><img src="img/salineras-de-maras.jpg" alt="Pozas de las Salineras de Maras" loading="lazy"><figcaption>Salineras de Maras</figcaption></figure>
-<figure class="c"><img src="img/moray.jpg" alt="Terrazas circulares de Moray" loading="lazy"><figcaption>Moray, andenes agrícolas incas</figcaption></figure>
-</div>
-<div class="gal2">
-<figure><img src="img/mirador-moray.jpg" alt="Dos comuneros sentados mirando las terrazas de Moray" loading="lazy"><figcaption>Mirador sobre Moray</figcaption></figure>
-<figure><img src="img/muro-adobe.jpg" alt="Muro de adobe y teja con el valle al fondo" loading="lazy"><figcaption>Arquitectura de adobe y teja de la zona</figcaption></figure>
-<figure><img src="img/textiles-muro.jpg" alt="Mujeres con mantas tejidas de colores sobre un muro inca" loading="lazy"><figcaption>Tejidos y vestimenta andina</figcaption></figure>
-</div>
-</div></section>
+<section id="territorio"><div class="wrap"><h2 data-i="t_h"></h2><p class="lead" data-i="t_l"></p>
+<div class="gal"><figure class="a"><img src="img/valle-sagrado.jpg" alt="" loading="lazy"><figcaption data-i="t1"></figcaption></figure><figure class="b"><img src="img/salineras-de-maras.jpg" alt="" loading="lazy"><figcaption data-i="t2"></figcaption></figure><figure class="c"><img src="img/moray.jpg" alt="" loading="lazy"><figcaption data-i="t3"></figcaption></figure></div>
+<div class="gal2"><figure><img src="img/mirador-moray.jpg" alt="" loading="lazy"><figcaption data-i="t4"></figcaption></figure><figure><img src="img/muro-adobe.jpg" alt="" loading="lazy"><figcaption data-i="t5"></figcaption></figure><figure><img src="img/textiles-muro.jpg" alt="" loading="lazy"><figcaption data-i="t6"></figcaption></figure></div></div></section>
 
-<section id="comunidad" class="dark"><div class="wrap">
-<h2>Una experiencia que deja huella</h2>
-<p class="lead">El modelo propuesto es de gobernanza mixta entre la comunidad y un socio inversionista, con reglas de reparto explícitas.</p>
-<figure class="banner"><img src="img/comunidad-mirador.jpg" alt="Familias comuneras frente al paisaje de Maras y Moray" loading="lazy"><figcaption>Familias comuneras frente al paisaje de Maras y Moray</figcaption></figure>
-<div class="stats">
-<div class="stat"><b>30</b><span>habitaciones bioclimáticas</span></div>
-<div class="stat"><b>5%</b><span>regalía comunal sobre alojamiento</span></div>
-<div class="stat"><b>25%</b><span>de cada experiencia para familias anfitrionas</span></div>
-<div class="stat"><b>10</b><span>puestos de trabajo para comuneros</span></div>
-</div>
-<div class="grid">
-<div class="card"><h3>Para el viajero</h3><p>Vivencias auténticas, naturaleza y aprendizaje cultural.</p></div>
-<div class="card"><h3>Para la comunidad</h3><p>Empleo local, servicios vivenciales y participación económica.</p></div>
-<div class="card"><h3>Para el territorio</h3><p>Revalorización de saberes y prácticas de turismo responsable.</p></div>
-</div></div></section>
+<section id="tour" class="dark"><div class="wrap"><h2 data-i="v_h"></h2><p class="lead" data-i="v_l"></p>
+<div class="tabs" id="tabs"></div><div class="pano" id="pano"><div class="strip" id="strip"></div><div class="hint" data-i="v_hint"></div></div>
+<p style="font-size:.85rem;color:#9fb8a8;font-family:system-ui" data-i="v_note"></p></div></section>
 
-<section id="reserva"><div class="wrap">
-<h2>Prototipo de reserva</h2>
-<p class="lead">Elige fechas, habitación y plan, y simula la reserva. Es el prototipo que usamos para la prueba de usabilidad de la tesis.</p>
-<div class="notice" style="margin-top:16px"><b>Prototipo académico.</b> Hanan Pacha Lodge aún no está en operación: no se realiza ningún cobro y esta página no guarda tus datos. Tarifas y disponibilidad por confirmar.</div>
-<div class="booking">
+<section id="viaje"><div class="wrap"><h2 data-i="j_h"></h2><p class="lead" data-i="j_l"></p>
+<div class="timeline"><div><b data-i="j1b"></b><br><span data-i="j1p"></span></div><div><b data-i="j2b"></b><br><span data-i="j2p"></span></div><div><b data-i="j3b"></b><br><span data-i="j3p"></span></div></div></div></section>
+
+<section id="proceso" class="dark"><div class="wrap"><h2 data-i="f_h"></h2><p class="lead" data-i="f_l"></p><div class="flow" id="flow"></div></div></section>
+
+<section id="comunidad"><div class="wrap"><h2 data-i="c_h"></h2><p class="lead" data-i="c_l"></p>
+<figure class="banner"><img src="img/comunidad-mirador.jpg" alt="" loading="lazy"><figcaption data-i="c_cap"></figcaption></figure>
+<div class="stats" style="--x:0"><div class="stat" style="background:#fff;border-color:var(--line)"><b>30</b><span style="color:#4a5a51" data-i="s1"></span></div><div class="stat" style="background:#fff;border-color:var(--line)"><b>5%</b><span style="color:#4a5a51" data-i="s2"></span></div><div class="stat" style="background:#fff;border-color:var(--line)"><b>25%</b><span style="color:#4a5a51" data-i="s3"></span></div><div class="stat" style="background:#fff;border-color:var(--line)"><b>10</b><span style="color:#4a5a51" data-i="s4"></span></div></div>
+<div class="grid"><div class="card"><h3 data-i="c1h"></h3><p data-i="c1p"></p></div><div class="card"><h3 data-i="c2h"></h3><p data-i="c2p"></p></div><div class="card"><h3 data-i="c3h"></h3><p data-i="c3p"></p></div></div></div></section>
+
+<section id="tablero" class="dark"><div class="wrap"><h2 data-i="d_h"></h2><p class="lead" data-i="d_l"></p>
+<table class="tbl" id="tbl"></table><p style="font-size:.84rem;color:#9fb8a8;font-family:system-ui" data-i="d_note"></p></div></section>
+
+<section id="reserva"><div class="wrap"><h2 data-i="r_h"></h2><p class="lead" data-i="r_l"></p>
+<div class="notice" style="margin-top:16px" data-i="r_notice"></div>
+<div class="booking"><div>
 <form class="card" id="f" onsubmit="return false">
-<div class="row"><div><label for="in">Llegada</label><input type="date" id="in"></div><div><label for="out">Salida</label><input type="date" id="out"></div></div>
-<div class="row"><div><label for="room">Habitación</label><select id="room"><option value="380">Doble compartida · S/ 380 por noche</option><option value="420">Individual · S/ 420 por noche</option></select></div>
-<div><label for="g">Huéspedes</label><select id="g"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div></div>
-<div><label>Plan</label><div class="plans">
-<label class="plan on"><input type="radio" name="plan" value="0" checked>Básico<small>Habitación y desayuno</small></label>
-<label class="plan"><input type="radio" name="plan" value="1">Vivencial<small>Básico + una experiencia diaria por persona (S/ 115 c/u)</small></label>
-<label class="plan"><input type="radio" name="plan" value="2">Integral<small>Vivencial + astroturismo y caminata guiada (adicional S/ 230 por persona)</small></label>
-</div></div>
-<button class="btn" id="go" type="button">Reservar con depósito reembolsable</button>
-<div id="ok"></div>
-</form>
-<aside class="sum"><h3>Resumen</h3>
-<table><tr><td>Noches</td><td id="s1">—</td></tr><tr><td>Alojamiento</td><td id="s2">—</td></tr><tr><td>Experiencias</td><td id="s3">—</td></tr><tr class="tot"><td>Total estimado</td><td id="s4">—</td></tr></table>
-<p style="font-size:.8rem;color:#b8c9be;margin:12px 0 0">Referencial en soles, con impuestos incluidos. Las tarifas son supuestos del modelo de negocio y no una oferta comercial.</p></aside>
-</div></div></section>
+<div><label data-i="r_cal"></label><div class="cal" id="cal"></div>
+<div class="legend"><span><i style="background:#e8f3ec"></i><span data-i="lg1"></span></span><span><i style="background:#fff0c9"></i><span data-i="lg2"></span></span><span><i style="background:#f3d6d0"></i><span data-i="lg3"></span></span></div></div>
+<div class="row"><div><label for="in" data-i="r_in"></label><input type="date" id="in"></div><div><label for="out" data-i="r_out"></label><input type="date" id="out"></div></div>
+<div class="row"><div><label for="room" data-i="r_room"></label><select id="room"><option value="380" data-i="o_dbl"></option><option value="420" data-i="o_sgl"></option></select></div><div><label for="g" data-i="r_g"></label><select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div></div>
+<div><label data-i="r_plan"></label><div class="plans">
+<label class="plan on"><input type="radio" name="plan" value="0" checked><span data-i="p0"></span><small data-i="p0s"></small></label>
+<label class="plan"><input type="radio" name="plan" value="1"><span data-i="p1"></span><small data-i="p1s"></small></label>
+<label class="plan"><input type="radio" name="plan" value="2"><span data-i="p2"></span><small data-i="p2s"></small></label></div></div>
+<div id="warn" class="notice" style="display:none"></div>
+<button class="btn" id="go" type="button" data-i="r_go"></button></form>
 
-<footer><div class="wrap">
-<p><b>Hanan Pacha Lodge</b> · Proyecto académico de tesis de maestría (Grupo 7, PROLAB). No constituye una oferta comercial ni un servicio en operación; la propuesta está en validación con turistas y con las familias de Mullakas Misminay.</p>
-<p>Pendientes: tarifas definitivas, alianzas, consentimiento comunitario, seguridad de cabalgatas y permisos para pesca y actividades acuáticas. Fuentes: PROMPERÚ, Perú Travel y turismocomunitario.pe. Fotografías del territorio aportadas por el equipo.</p>
-</div></footer>
+<div class="card pay" id="pay"><h3 data-i="y_h"></h3><p style="font-size:.9rem" data-i="y_p"></p>
+<div class="methods" id="methods"></div><div class="simbox" id="simbox"></div>
+<p><button class="btn" id="paybtn" type="button" data-i="y_btn"></button> <button class="btn ghost sm" id="payback" type="button" data-i="y_back"></button></p></div>
+<div id="ok"></div></div>
+<aside class="sum"><h3 data-i="m_h"></h3><table><tr><td data-i="m1"></td><td id="s1">—</td></tr><tr><td data-i="m2"></td><td id="s2">—</td></tr><tr><td data-i="m3"></td><td id="s3">—</td></tr><tr class="tot"><td data-i="m4"></td><td id="s4">—</td></tr></table><p style="font-size:.8rem;color:#b8c9be;margin:12px 0 0" data-i="m_note"></p></aside></div></div></section>
+
+<section id="canales" class="dark"><div class="wrap"><h2 data-i="k_h"></h2><p class="lead" data-i="k_l"></p><div class="chan" id="chan"></div></div></section>
+
+<section id="opinion"><div class="wrap"><h2 data-i="o_h"></h2><p class="lead" data-i="o_l"></p>
+<div class="card fb"><label data-i="o_q"></label><div class="nps" id="nps"></div><label style="margin-top:14px" data-i="o_why"></label><textarea id="why" rows="3"></textarea><p><button class="btn sm" id="fbsend" type="button" data-i="o_send"></button></p><div id="fbok" style="display:none;font-family:system-ui;font-size:.9rem"></div></div></div></section>
+
+<footer><div class="wrap"><p data-i="ft1"></p><p data-i="ft2"></p></div></footer>
 
 <script>
-// Para medir la prueba de humo con PostHog: pega aquí tu Project API Key (empieza con phc_). Vacío = no se envía nada.
-var POSTHOG_KEY="";
-var POSTHOG_HOST="https://us.i.posthog.com";
+var POSTHOG_KEY="";var POSTHOG_HOST="https://us.i.posthog.com";
 (function(){if(!POSTHOG_KEY)return;
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init(POSTHOG_KEY,{api_host:POSTHOG_HOST,person_profiles:"identified_only"});})();
 function track(n,p){try{if(window.posthog&&POSTHOG_KEY)posthog.capture(n,p||{})}catch(e){}}
 var $=function(i){return document.getElementById(i)};
-var money=function(n){return"S/ "+n.toLocaleString("es-PE")};
-var t0=new Date();t0.setDate(t0.getDate()+30);
-function iso(d){return d.toISOString().slice(0,10)}
-$("in").min=iso(new Date());$("in").value=iso(t0);var t1=new Date(t0);t1.setDate(t1.getDate()+2);$("out").value=iso(t1);
-function nights(){var a=new Date($("in").value),b=new Date($("out").value);var n=Math.round((b-a)/864e5);return isFinite(n)&&n>0?n:0}
-function calc(){var n=nights(),g=+$("g").value,room=+$("room").value,plan=+document.querySelector('input[name=plan]:checked').value;
-var rooms=Math.ceil(g/2),aloj=n*room*($("room").selectedIndex===1?g:rooms);
-var exp=plan===0?0:n*g*115+(plan===2?g*230:0);
+
+/* ---------- textos ES / EN ---------- */
+var I={es:{
+n_esencia:"Esencia",n_exp:"Experiencias",n_terr:"Territorio",n_tour:"Recorrido",n_viaje:"Tu viaje",n_com:"Comunidad",n_res:"Reservar",
+h_tag:"Valle Sagrado · Mullakas Misminay, Maras",h_h1:"No visites el Valle Sagrado.<br>Vívelo.",h_p:"Eco-hospedaje comunitario con 30 habitaciones bioclimáticas, gastronomía andina, astroturismo y cultura viva, gestionado junto a las familias anfitrionas.",h_b1:"Probar la reserva",h_b2:"Ver experiencias",
+e_h:"Más que una habitación: una experiencia",e_l:"Hanan Pacha («el mundo de arriba», en quechua) propone dormir bajo el cielo andino y aprender de quienes mantienen viva la cultura del Valle.",
+e1h:"Descansar",e1p:"Confort, paisaje andino y arquitectura bioclimática integrada al entorno, con materiales locales.",e2h:"Descubrir",e2p:"Saberes, sabores y tradiciones de las familias anfitrionas de Misminay.",e3h:"Conectar",e3p:"Una estadía que deja valor en la comunidad: regalía comunal y pago directo a las familias.",
+x_h:"Experiencias",x_l:"Se pueden agregar a la estadía y se coordinan con las familias anfitrionas.",pv:"Por validar",
+x1h:"Cocina tu propia pachamanca",x1p:"Prepara papas, habas y hierbas, aprende la técnica tradicional y comparte la comida en comunidad.",
+x2h:"Recorre los Andes a caballo",x2p:"Cabalgatas acompañadas, sujetas a rutas, clima y operadores habilitados.",
+x3h:"Chacra andina",x3p:"Siembra, cosecha y prácticas agrícolas tradicionales junto a las familias.",
+x4h:"Telares y tintes naturales",x4p:"Talleres textiles con técnicas y saberes locales; recetas andinas y palabras en quechua.",
+x5h:"Noche de estrellas",x5p:"Interpretación del cielo andino y constelaciones guiada por anfitriones.",
+x6h:"Fogata y relatos",x6p:"Historias, música y relatos compartidos con las familias anfitrionas.",
+x7h:"Urubamba, Maras y Moray",x7p:"Excursiones complementarias: andenes de Moray, Salineras de Maras y mercados de Urubamba.",
+x8h:"Trucha, río y bienestar",x8p:"Pesca guiada, observación de naturaleza y yoga; aún no confirmadas como servicios del lodge.",
+t_h:"El territorio",t_l:"Misminay está en el corazón del Valle Sagrado, a pocos minutos de las Salineras de Maras y del anfiteatro agrícola de Moray.",
+t1:"Valle Sagrado de los Incas, Cusco",t2:"Salineras de Maras",t3:"Moray, andenes agrícolas incas",t4:"Mirador sobre Moray",t5:"Arquitectura de adobe y teja de la zona",t6:"Tejidos y vestimenta andina",
+v_h:"Recorrido virtual del territorio",v_l:"Arrastra la imagen para mirar a tu alrededor. Son paisajes reales del entorno de Misminay.",v_hint:"← arrastra →",v_note:"El lodge aún no está construido: el recorrido muestra el territorio, no las habitaciones. Los renders de la arquitectura bioclimática están en la tesis.",
+v1:"Valle Sagrado",v2:"Salineras de Maras",v3:"Moray",
+j_h:"Tu viaje: 2 días / 1 noche",j_l:"Itinerario ilustrativo; horarios, servicios y precios están sujetos a validación.",
+j1b:"Día 1 · mañana",j1p:"Bienvenida andina, visita a la chacra y taller de pachamanca.",j2b:"Día 1 · tarde y noche",j2p:"Taller textil, cena local, observación de estrellas y hospedaje.",j3b:"Día 2 · mañana",j3p:"Desayuno andino, cabalgata o excursión cultural y despedida.",
+f_h:"Flujo de la experiencia",f_l:"Del primer contacto a la postventa, con el responsable de cada etapa.",
+f1:"Descubre",f1p:"El turista conoce la propuesta en la web, redes o agencia aliada.",f1r:"Responsable comercial",
+f2:"Elige",f2p:"Selecciona fechas, habitación, plan y experiencias.",f2r:"Plataforma web",
+f3:"Reserva",f3p:"Reserva con depósito reembolsable y recibe confirmación.",f3r:"Responsable comercial",
+f4:"Traslado",f4p:"Transfer con anfitrión desde Cusco o Urubamba.",f4r:"Operaciones",
+f5:"Llegada",f5p:"Bienvenida andina y acomodación en la habitación.",f5r:"Familias anfitrionas",
+f6:"Vive",f6p:"Experiencias: pachamanca, telares, chacra, cabalgata o estrellas.",f6r:"Coordinador de experiencias",
+f7:"Despedida",f7p:"Desayuno andino, pago del saldo y salida.",f7r:"Operaciones",
+f8:"Postventa",f8p:"Encuesta de recomendación y reparto del beneficio a las familias.",f8r:"Consejo mixto",
+c_h:"Una experiencia que deja huella",c_l:"El modelo propuesto es de gobernanza mixta entre la comunidad y un socio inversionista, con reglas de reparto explícitas.",c_cap:"Familias comuneras frente al paisaje de Maras y Moray",
+s1:"habitaciones bioclimáticas",s2:"regalía comunal sobre alojamiento",s3:"de cada experiencia para familias anfitrionas",s4:"puestos de trabajo para comuneros",
+c1h:"Para el viajero",c1p:"Vivencias auténticas, naturaleza y aprendizaje cultural.",c2h:"Para la comunidad",c2p:"Empleo local, servicios vivenciales y participación económica.",c3h:"Para el territorio",c3p:"Revalorización de saberes y prácticas de turismo responsable.",
+d_h:"Tablero público de liquidaciones",d_l:"Así se mostraría cada trimestre lo que llega a la comunidad. Las cifras son la proyección del primer año del modelo financiero de la tesis (2027), no resultados reales.",
+d_c:"Concepto",d_a:"Año 1",d_q:"Promedio trimestral",d_r1:"Regalía comunal (5% del alojamiento)",d_r2:"Pago a familias anfitrionas (25% de experiencias)",d_r3:"Transferencia directa a la comunidad",d_r4:"Empleo local incremental",d_r5:"Compras locales",d_r6:"Beneficio social bruto",
+d_note:"Fuente: modelo financiero de la tesis, escenario base, soles. Proyección; el tablero real se publicaría cada trimestre una vez en operación.",
+r_h:"Prototipo de reserva",r_l:"Elige fechas, habitación y plan, y simula la reserva. Es el prototipo que usamos para la prueba de usabilidad de la tesis.",
+r_notice:"<b>Prototipo académico.</b> Hanan Pacha Lodge aún no está en operación: no se realiza ningún cobro, no se piden datos de tarjeta y esta página no guarda tus datos. Tarifas y disponibilidad simuladas, por confirmar.",
+r_cal:"Disponibilidad (simulada)",lg1:"Disponible",lg2:"Pocas habitaciones",lg3:"Completo",r_in:"Llegada",r_out:"Salida",r_room:"Habitación",r_g:"Huéspedes",o_dbl:"Doble compartida · S/ 380 por noche",o_sgl:"Individual · S/ 420 por noche",r_plan:"Plan",
+p0:"Básico",p0s:"Habitación y desayuno",p1:"Vivencial",p1s:"Básico + una experiencia diaria por persona (S/ 115 c/u)",p2:"Integral",p2s:"Vivencial + astroturismo y caminata guiada (adicional S/ 230 por persona)",
+r_go:"Reservar con depósito reembolsable",m_h:"Resumen",m1:"Noches",m2:"Alojamiento",m3:"Experiencias",m4:"Total estimado",m_note:"Referencial en soles, con impuestos incluidos. Las tarifas son supuestos del modelo de negocio y no una oferta comercial.",
+w_dates:"Revisa las fechas: la salida debe ser posterior a la llegada.",w_full:"Hay noches sin disponibilidad en ese rango. Elige otras fechas.",
+y_h:"Pago del depósito (simulado)",y_p:"Elige cómo pagarías. Es solo una demostración: no se solicita ningún dato de pago.",y_btn:"Confirmar pago simulado",y_back:"Volver",
+y_card:"Tarjeta de crédito o débito",y_yape:"Yape",y_plin:"Plin",y_bank:"Transferencia bancaria",y_intl:"Pago internacional",
+sim_card:"En la versión real aquí se abriría la pasarela de pago segura de la entidad financiera. En este prototipo no se ingresa ningún dato de tarjeta.",sim_qr:"En la versión real aquí se mostraría un código QR para pagar desde la app. Este QR es solo ilustrativo y no recibe pagos.",sim_bank:"En la versión real aquí se mostrarían los datos de la cuenta para transferir. Este prototipo no muestra cuentas reales.",sim_intl:"En la versión real se ofrecería una plataforma internacional de pagos. Este prototipo no la conecta.",
+ok_t:"<b>Gracias por probar el prototipo.</b> Reserva simulada <b>%C</b> por %T. No se cobró nada ni se guardaron tus datos.",
+k_h:"Dónde reservar",k_l:"Canales previstos en el plan de comercialización de la tesis.",
+k1:"Web propia",k1s:"Prototipo disponible",k1p:"Reserva directa, sin comisión de intermediarios.",k2:"Agencias y operadores del Cusco",k2s:"En desarrollo",k2p:"Alianzas B2B con comisión menor o igual a 10%.",k3:"Booking y Airbnb",k3s:"Por validar",k3p:"Para ganar visibilidad; su comisión pesa en el costo de adquisición.",k4:"WhatsApp",k4s:"Por validar",k4p:"Consultas directas, aún sin número oficial.",
+o_h:"Tu opinión",o_l:"Después de probar el prototipo, cuéntanos qué te pareció. Es parte de la validación de la tesis.",o_q:"Del 0 al 10, ¿qué tan probable es que recomiendes Hanan Pacha Lodge a un amigo?",o_why:"¿Por qué ese número? (opcional)",o_send:"Enviar opinión",o_ok:"Gracias. Tu respuesta se registró de forma anónima para la validación.",o_none:"Elige un número del 0 al 10.",
+ft1:"<b>Hanan Pacha Lodge</b> · Proyecto académico de tesis de maestría (Grupo 7, PROLAB). No constituye una oferta comercial ni un servicio en operación; la propuesta está en validación con turistas y con las familias de Mullakas Misminay.",
+ft2:"Pendientes: tarifas definitivas, alianzas, consentimiento comunitario, seguridad de cabalgatas y permisos para pesca y actividades acuáticas. Fuentes: PROMPERÚ, Perú Travel y turismocomunitario.pe. Fotografías del territorio: fuentes por confirmar antes de la entrega."
+},en:{
+n_esencia:"Essence",n_exp:"Experiences",n_terr:"Territory",n_tour:"Virtual tour",n_viaje:"Your trip",n_com:"Community",n_res:"Book",
+h_tag:"Sacred Valley · Mullakas Misminay, Maras",h_h1:"Don't just visit the Sacred Valley.<br>Live it.",h_p:"A community eco-lodge with 30 bioclimatic rooms, Andean cuisine, stargazing and living culture, run together with host families.",h_b1:"Try the booking",h_b2:"See experiences",
+e_h:"More than a room: an experience",e_l:"Hanan Pacha (“the world above”, in Quechua) invites you to sleep under the Andean sky and learn from those who keep the Valley's culture alive.",
+e1h:"Rest",e1p:"Comfort, Andean scenery and bioclimatic architecture blended into the landscape, built with local materials.",e2h:"Discover",e2p:"Knowledge, flavors and traditions of Misminay's host families.",e3h:"Connect",e3p:"A stay that leaves value in the community: a communal royalty and direct payments to families.",
+x_h:"Experiences",x_l:"Add them to your stay; they are coordinated with the host families.",pv:"To be validated",
+x1h:"Cook your own pachamanca",x1p:"Prepare potatoes, fava beans and herbs, learn the traditional technique and share the meal with the community.",
+x2h:"Ride through the Andes",x2p:"Guided horseback rides, subject to routes, weather and licensed operators.",
+x3h:"Andean farm",x3p:"Planting, harvesting and traditional farming practices alongside the families.",
+x4h:"Looms and natural dyes",x4p:"Textile workshops with local techniques and knowledge; Andean recipes and Quechua words.",
+x5h:"Night of stars",x5p:"Interpretation of the Andean sky and constellations, guided by hosts.",
+x6h:"Bonfire and stories",x6p:"Stories, music and tales shared with the host families.",
+x7h:"Urubamba, Maras and Moray",x7p:"Complementary trips: Moray terraces, Maras salt pans and Urubamba markets.",
+x8h:"Trout, river and wellness",x8p:"Guided fishing, nature observation and yoga; not yet confirmed as lodge services.",
+t_h:"The territory",t_l:"Misminay sits in the heart of the Sacred Valley, a few minutes from the Maras salt pans and the Moray agricultural amphitheater.",
+t1:"Sacred Valley of the Incas, Cusco",t2:"Maras salt pans",t3:"Moray, Inca agricultural terraces",t4:"Viewpoint over Moray",t5:"Local adobe and tile architecture",t6:"Andean textiles and dress",
+v_h:"Virtual tour of the territory",v_l:"Drag the image to look around. These are real landscapes around Misminay.",v_hint:"← drag →",v_note:"The lodge is not built yet: the tour shows the territory, not the rooms. Renders of the bioclimatic architecture are in the thesis.",
+v1:"Sacred Valley",v2:"Maras salt pans",v3:"Moray",
+j_h:"Your trip: 2 days / 1 night",j_l:"Illustrative itinerary; schedules, services and prices are subject to validation.",
+j1b:"Day 1 · morning",j1p:"Andean welcome, farm visit and pachamanca workshop.",j2b:"Day 1 · afternoon and night",j2p:"Textile workshop, local dinner, stargazing and lodging.",j3b:"Day 2 · morning",j3p:"Andean breakfast, horseback ride or cultural excursion, and farewell.",
+f_h:"Experience flow",f_l:"From first contact to after-sales, with who is responsible at each stage.",
+f1:"Discover",f1p:"The traveler learns about the lodge on the web, social media or a partner agency.",f1r:"Commercial manager",
+f2:"Choose",f2p:"Picks dates, room, plan and experiences.",f2r:"Web platform",
+f3:"Book",f3p:"Books with a refundable deposit and gets a confirmation.",f3r:"Commercial manager",
+f4:"Transfer",f4p:"Transfer with a host from Cusco or Urubamba.",f4r:"Operations",
+f5:"Arrival",f5p:"Andean welcome and check-in to the room.",f5r:"Host families",
+f6:"Live it",f6p:"Experiences: pachamanca, looms, farm, horseback or stars.",f6r:"Experience coordinator",
+f7:"Farewell",f7p:"Andean breakfast, balance payment and departure.",f7r:"Operations",
+f8:"After-sales",f8p:"Recommendation survey and sharing the benefit with the families.",f8r:"Joint council",
+c_h:"An experience that leaves a mark",c_l:"The proposed model is a joint governance between the community and an investor partner, with explicit sharing rules.",c_cap:"Community families facing the landscape of Maras and Moray",
+s1:"bioclimatic rooms",s2:"communal royalty on lodging",s3:"of each experience goes to host families",s4:"jobs for community members",
+c1h:"For the traveler",c1p:"Authentic experiences, nature and cultural learning.",c2h:"For the community",c2p:"Local jobs, experiential services and economic participation.",c3h:"For the territory",c3p:"Revaluing knowledge and responsible tourism practices.",
+d_h:"Public settlement dashboard",d_l:"This is how what reaches the community would be shown each quarter. Figures are the first-year projection of the thesis financial model (2027), not real results.",
+d_c:"Item",d_a:"Year 1",d_q:"Quarterly average",d_r1:"Communal royalty (5% of lodging)",d_r2:"Payment to host families (25% of experiences)",d_r3:"Direct transfer to the community",d_r4:"Incremental local employment",d_r5:"Local purchases",d_r6:"Gross social benefit",
+d_note:"Source: thesis financial model, base scenario, in soles (S/). Projection; the real dashboard would be published quarterly once in operation.",
+r_h:"Booking prototype",r_l:"Choose dates, room and plan, and simulate the booking. This is the prototype used for the thesis usability test.",
+r_notice:"<b>Academic prototype.</b> Hanan Pacha Lodge is not yet in operation: no payment is made, no card details are requested and this page does not store your data. Rates and availability are simulated and to be confirmed.",
+r_cal:"Availability (simulated)",lg1:"Available",lg2:"Few rooms left",lg3:"Full",r_in:"Check-in",r_out:"Check-out",r_room:"Room",r_g:"Guests",o_dbl:"Shared double · S/ 380 per night",o_sgl:"Single · S/ 420 per night",r_plan:"Plan",
+p0:"Basic",p0s:"Room and breakfast",p1:"Experiential",p1s:"Basic + one daily experience per person (S/ 115 each)",p2:"Full",p2s:"Experiential + stargazing and guided walk (S/ 230 extra per person)",
+r_go:"Book with refundable deposit",m_h:"Summary",m1:"Nights",m2:"Lodging",m3:"Experiences",m4:"Estimated total",m_note:"Indicative, in soles, taxes included. Rates are business-model assumptions, not a commercial offer.",
+w_dates:"Check the dates: check-out must be after check-in.",w_full:"Some nights in that range are unavailable. Please pick other dates.",
+y_h:"Deposit payment (simulated)",y_p:"Choose how you would pay. This is a demo only: no payment details are requested.",y_btn:"Confirm simulated payment",y_back:"Back",
+y_card:"Credit or debit card",y_yape:"Yape",y_plin:"Plin",y_bank:"Bank transfer",y_intl:"International payment",
+sim_card:"In the real version the financial institution's secure payment gateway would open here. This prototype does not ask for any card data.",sim_qr:"In the real version a QR code to pay from the app would appear here. This QR is illustrative only and cannot receive payments.",sim_bank:"In the real version the account details for the transfer would appear here. This prototype shows no real accounts.",sim_intl:"In the real version an international payment platform would be offered. This prototype does not connect to one.",
+ok_t:"<b>Thanks for trying the prototype.</b> Simulated booking <b>%C</b> for %T. Nothing was charged and your data was not stored.",
+k_h:"Where to book",k_l:"Channels planned in the thesis marketing plan.",
+k1:"Own website",k1s:"Prototype available",k1p:"Direct booking, no intermediary commission.",k2:"Cusco agencies and operators",k2s:"In development",k2p:"B2B partnerships with commission of 10% or less.",k3:"Booking and Airbnb",k3s:"To be validated",k3p:"For visibility; their commission weighs on acquisition cost.",k4:"WhatsApp",k4s:"To be validated",k4p:"Direct inquiries, no official number yet.",
+o_h:"Your feedback",o_l:"After trying the prototype, tell us what you thought. It is part of the thesis validation.",o_q:"From 0 to 10, how likely are you to recommend Hanan Pacha Lodge to a friend?",o_why:"Why that number? (optional)",o_send:"Send feedback",o_ok:"Thank you. Your answer was recorded anonymously for the validation.",o_none:"Pick a number from 0 to 10.",
+ft1:"<b>Hanan Pacha Lodge</b> · Academic master's thesis project (Group 7, PROLAB). It is not a commercial offer or a service in operation; the proposal is being validated with tourists and the families of Mullakas Misminay.",
+ft2:"Pending: final rates, partnerships, community consent, horseback safety and permits for fishing and water activities. Sources: PROMPERÚ, Perú Travel and turismocomunitario.pe. Territory photos: sources to be confirmed before submission."
+}};
+var lang="es";if((navigator.language||"").toLowerCase().indexOf("en")===0)lang="en";
+var money=function(n){return"S/ "+Math.round(n).toLocaleString(lang==="es"?"es-PE":"en-US")};
+function T(k){return I[lang][k]}
+
+/* ---------- datos del modelo (tesis, año 1) ---------- */
+var D=[["d_r1",140926.5],["d_r2",229183.5],["d_r3",370110],["d_r4",220588.24],["d_r5",129823.2],["d_r6",720521.44]];
+function renderTbl(){var h='<tr><th>'+T("d_c")+'</th><th>'+T("d_a")+'</th><th>'+T("d_q")+'</th></tr>';
+D.forEach(function(r,i){h+='<tr'+(i==2||i==5?' class="t"':'')+'><td>'+T(r[0])+'</td><td>'+money(r[1])+'</td><td>'+money(r[1]/4)+'</td></tr>'});$("tbl").innerHTML=h}
+function renderFlow(){var h="";for(var i=1;i<=8;i++)h+='<div class="step"><b>'+T("f"+i)+'</b><p>'+T("f"+i+"p")+'</p><em>'+T("f"+i+"r")+'</em></div>';$("flow").innerHTML=h}
+function renderChan(){var c=[["k1","on"],["k2","soon"],["k3","soon"],["k4","soon"]],h="";c.forEach(function(x){h+='<div class="card"><h3>'+T(x[0])+'</h3><span class="st '+x[1]+'">'+T(x[0]+"s")+'</span><p>'+T(x[0]+"p")+'</p></div>'});$("chan").innerHTML=h}
+
+/* ---------- idioma ---------- */
+function applyLang(){document.documentElement.lang=lang;
+document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=T(e.getAttribute("data-i"))});
+$("lang").textContent=lang==="es"?"EN":"ES";
+renderTbl();renderFlow();renderChan();renderTabs();renderMethods();renderCal();calc();
+document.querySelectorAll("img").forEach(function(i){i.alt=""})}
+$("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";applyLang();track("cambio_idioma",{lang:lang})});
+
+/* ---------- recorrido virtual ---------- */
+var scenes=[{k:"v1",img:"img/valle-sagrado.jpg"},{k:"v2",img:"img/salineras-de-maras.jpg"},{k:"v3",img:"img/moray-aereo.jpg"}],cur=0,off=0,imgW=0;
+function renderTabs(){var h="";scenes.forEach(function(s,i){h+='<button type="button" class="'+(i===cur?"on":"")+'" data-s="'+i+'">'+T(s.k)+'</button>'});$("tabs").innerHTML=h;
+$("tabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=+b.dataset.s;loadScene();renderTabs();track("tour_escena",{escena:cur})}})}
+function loadScene(){var st=$("strip"),p=$("pano"),im=new Image();im.onload=function(){var sc=Math.max(p.clientHeight/im.height,p.clientWidth*1.6/im.width);imgW=im.width*sc;var h=im.height*sc;st.style.width=imgW+"px";st.style.height=h+"px";st.style.top=(-(h-p.clientHeight)/2)+"px";st.style.backgroundImage="url("+scenes[cur].img+")";st.style.backgroundSize="100% 100%";off=-(imgW-p.clientWidth)/2;move(0)};im.src=scenes[cur].img}
+function move(d){var p=$("pano");off=Math.max(Math.min(0,p.clientWidth-imgW),Math.min(0,off+d));$("strip").style.transform="translateX("+off+"px)"}
+(function(){var p=$("pano"),x=null;function dn(e){x=(e.touches?e.touches[0]:e).clientX;p.classList.add("drag")}function mv(e){if(x===null)return;var c=(e.touches?e.touches[0]:e).clientX;move(c-x);x=c}function up(){x=null;p.classList.remove("drag")}
+p.addEventListener("mousedown",dn);window.addEventListener("mousemove",mv);window.addEventListener("mouseup",up);p.addEventListener("touchstart",dn,{passive:true});p.addEventListener("touchmove",mv,{passive:true});p.addEventListener("touchend",up);window.addEventListener("resize",loadScene)})();
+
+/* ---------- disponibilidad simulada y calendario ---------- */
+function status(d){var t=new Date();t.setHours(0,0,0,0);if(d<t)return"past";var k=d.getFullYear()*372+d.getMonth()*31+d.getDate(),h=(k*2654435761>>>0)%100;return h<10?"full":(h<32?"few":"ok")}
+var iso=function(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd};
+var view=new Date();view.setDate(1);
+var A=null,Bd=null;
+function renderCal(){var y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7;
+var mn=first.toLocaleDateString(lang==="es"?"es-PE":"en-US",{month:"long",year:"numeric"});
+var dn=lang==="es"?["L","M","M","J","V","S","D"]:["M","T","W","T","F","S","S"];
+var h='<div class="hd"><button type="button" id="pm">‹</button><b>'+mn+'</b><button type="button" id="nm">›</button></div><div class="g">';
+dn.forEach(function(x){h+='<div class="dn">'+x+'</div>'});for(var i=0;i<lead;i++)h+='<div class="d e"></div>';
+for(var d=1;d<=n;d++){var dt=new Date(y,m,d),s=status(dt),c="d "+(s==="ok"?"":s);
+if(A&&iso(dt)===iso(A))c+=" sel";else if(Bd&&iso(dt)===iso(Bd))c+=" sel";else if(A&&Bd&&dt>A&&dt<Bd)c+=" rng";
+h+='<div class="'+c+'" data-d="'+iso(dt)+'">'+d+'</div>'}
+$("cal").innerHTML=h+'</div>';
+$("pm").onclick=function(){view=new Date(y,m-1,1);renderCal()};$("nm").onclick=function(){view=new Date(y,m+1,1);renderCal()};
+$("cal").querySelectorAll(".d[data-d]").forEach(function(e){e.onclick=function(){if(e.classList.contains("full")||e.classList.contains("past"))return;var dt=new Date(e.dataset.d+"T00:00:00");
+if(!A||(A&&Bd)||dt<=A){A=dt;Bd=null}else Bd=dt;$("in").value=A?iso(A):"";$("out").value=Bd?iso(Bd):"";renderCal();calc();track("reserva_calendario")}})}
+function rangeFull(){var a=new Date($("in").value+"T00:00:00"),b=new Date($("out").value+"T00:00:00");for(var d=new Date(a);d<b;d.setDate(d.getDate()+1)){if(status(d)==="full")return true}return false}
+
+/* ---------- cálculo ---------- */
+var t0=new Date();t0.setDate(t0.getDate()+30);var t1=new Date(t0);t1.setDate(t1.getDate()+2);
+A=t0;Bd=t1;view=new Date(t0.getFullYear(),t0.getMonth(),1);$("in").min=iso(new Date());$("in").value=iso(A);$("out").value=iso(Bd);
+function nights(){var a=new Date($("in").value),b=new Date($("out").value),n=Math.round((b-a)/864e5);return isFinite(n)&&n>0?n:0}
+function calc(){var n=nights(),g=+$("g").value,room=+$("room").value,plan=+document.querySelector("input[name=plan]:checked").value;
+var rooms=Math.ceil(g/2),aloj=n*room*($("room").selectedIndex===1?g:rooms),exp=plan===0?0:n*g*115+(plan===2?g*230:0);
 document.querySelectorAll(".plan").forEach(function(l){l.classList.toggle("on",l.querySelector("input").checked)});
 $("s1").textContent=n||"—";$("s2").textContent=n?money(aloj):"—";$("s3").textContent=n?money(exp):"—";$("s4").textContent=n?money(aloj+exp):"—";return{n:n,tot:aloj+exp,plan:plan,g:g}}
-["in","out","room","g"].forEach(function(i){$(i).addEventListener("change",function(){calc();track("reserva_campo_"+i)})});
-document.querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener("change",function(){var c=calc();track("reserva_plan",{plan:c.plan})})});
-$("go").addEventListener("click",function(){var c=calc();var ok=$("ok");
-if(!c.n){ok.style.display="block";ok.textContent="Revisa las fechas: la salida debe ser posterior a la llegada.";return}
-track("intencion_reserva",{noches:c.n,huespedes:c.g,plan:c.plan,total:c.tot});
-ok.style.display="block";ok.innerHTML="<b>Gracias por probar el prototipo.</b> Tu intención de reserva por "+money(c.tot)+" quedó simulada: no se cobró nada ni se guardaron tus datos.";});
-calc();track("vista_pagina");
+["in","out"].forEach(function(i){$(i).addEventListener("change",function(){A=$("in").value?new Date($("in").value+"T00:00:00"):null;Bd=$("out").value?new Date($("out").value+"T00:00:00"):null;renderCal();calc();track("reserva_campo_"+i)})});
+["room","g"].forEach(function(i){$(i).addEventListener("change",function(){calc();track("reserva_campo_"+i)})});
+document.querySelectorAll("input[name=plan]").forEach(function(r){r.addEventListener("change",function(){var c=calc();track("reserva_plan",{plan:c.plan})})});
+
+/* ---------- pago simulado ---------- */
+var MS=[["y_card","sim_card"],["y_yape","sim_qr"],["y_plin","sim_qr"],["y_bank","sim_bank"],["y_intl","sim_intl"]],mSel=0,last=null;
+function renderMethods(){var h="";MS.forEach(function(m,i){h+='<div class="method '+(i===mSel?"on":"")+'" data-m="'+i+'">'+T(m[0])+'</div>'});$("methods").innerHTML=h;
+$("methods").querySelectorAll(".method").forEach(function(e){e.onclick=function(){mSel=+e.dataset.m;renderMethods();track("pago_metodo",{metodo:MS[mSel][0]})}});
+var k=MS[mSel][1];$("simbox").innerHTML=(k==="sim_qr"?'<div class="qr" aria-hidden="true"></div>':"")+T(k)}
+$("go").addEventListener("click",function(){var c=calc(),w=$("warn");w.style.display="none";$("ok").style.display="none";
+if(!c.n){w.textContent=T("w_dates");w.style.display="block";return}
+if(rangeFull()){w.textContent=T("w_full");w.style.display="block";return}
+last=c;track("intencion_reserva",{noches:c.n,huespedes:c.g,plan:c.plan,total:c.tot});$("pay").classList.add("on");renderMethods();$("pay").scrollIntoView({behavior:"smooth",block:"center"})});
+$("payback").addEventListener("click",function(){$("pay").classList.remove("on")});
+$("paybtn").addEventListener("click",function(){var code="HPL-"+Math.random().toString(36).slice(2,8).toUpperCase();
+$("pay").classList.remove("on");var ok=$("ok");ok.innerHTML=T("ok_t").replace("%C",code).replace("%T",money(last.tot));ok.style.display="block";track("pago_simulado",{metodo:MS[mSel][0],total:last.tot})});
+
+/* ---------- opinión ---------- */
+var nps=null,nh="";for(var i=0;i<=10;i++)nh+='<button type="button" data-n="'+i+'">'+i+'</button>';$("nps").innerHTML=nh;
+$("nps").querySelectorAll("button").forEach(function(b){b.onclick=function(){nps=+b.dataset.n;$("nps").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)})}});
+$("fbsend").addEventListener("click",function(){var e=$("fbok");e.style.display="block";if(nps===null){e.textContent=T("o_none");return}
+track("opinion_nps",{nps:nps,comentario:$("why").value.slice(0,500)});e.textContent=T("o_ok")});
+
+applyLang();loadScene();track("vista_pagina",{lang:lang});
 </script>
 </body></html>
